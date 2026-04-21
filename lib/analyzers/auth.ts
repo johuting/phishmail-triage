@@ -1,10 +1,13 @@
 import { dkimVerify } from 'mailauth/lib/dkim/verify';
+import { dmarc as mailauthDmarc } from 'mailauth/lib/dmarc';
 import { spf as mailauthSpf } from 'mailauth/lib/spf';
 
 import type {
   DkimResult,
   DkimSignatureResult,
   DkimSignatureStatus,
+  DmarcPolicy,
+  DmarcResult,
   ParsedEmail,
   SpfResult,
   SpfVerdict,
@@ -200,6 +203,137 @@ interface MailauthDkimResult {
    */
   status?: { result?: string; aligned?: string | boolean } | string;
   info?: string;
+}
+
+// ---------------------------------------------------------------------------
+// DMARC
+// ---------------------------------------------------------------------------
+
+/**
+ * Evaluates DMARC against the parsed email plus the SPF and DKIM results.
+ *
+ * Alignment (ARCHITECTURE.md §6.3):
+ *   - SPF-aligned when Return-Path domain equals From domain (strict) or
+ *     shares the organisational domain (relaxed).
+ *   - DKIM-aligned when at least one verified DKIM signature has d=
+ *     aligned with From.
+ *
+ * DMARC passes when SPF is aligned AND passed, OR DKIM is aligned AND
+ * passed. mailauth computes this for us once we feed it the verified
+ * SPF/DKIM inputs.
+ */
+export async function evaluateDmarc(
+  parsed: ParsedEmail,
+  spfResult: SpfResult,
+  dkimResult: DkimResult,
+  resolver: DnsResolveFn,
+): Promise<DmarcResult> {
+  const fromDomain = parsed.fromDomain ?? null;
+
+  if (!fromDomain) {
+    return emptyDmarcResult(null, 'No From domain to evaluate DMARC against.');
+  }
+
+  const spfDomains =
+    spfResult.verdict === 'pass' && spfResult.returnPathDomain
+      ? [spfResult.returnPathDomain]
+      : [];
+  const dkimDomains = dkimResult.signatures
+    .filter((s) => s.status === 'pass')
+    .map((s) => ({
+      domain: s.signingDomain,
+      aligned: s.alignedWithFrom,
+    }));
+
+  try {
+    const result = await mailauthDmarc({
+      headerFrom: fromDomain,
+      spfDomains,
+      dkimDomains,
+      resolver,
+    });
+
+    if (result === false || !result) {
+      return emptyDmarcResult(fromDomain, 'No DMARC record published.');
+    }
+
+    const verdict = normaliseDmarcVerdict(result.status?.result);
+
+    // mailauth returns a structured result even when no DMARC record is
+    // published; surface that as a more actionable reason than the bare
+    // string "none".
+    const fallbackReason =
+      verdict === 'none' && !result.rr ? 'No DMARC record published.' : result.status?.result ?? '';
+
+    return {
+      verdict,
+      policy: normaliseDmarcPolicy(result.p ?? result.policy ?? null),
+      subdomainPolicy: normaliseDmarcPolicy(result.sp ?? null),
+      percentage: typeof result.pct === 'number' ? result.pct : null,
+      spfAligned: spfDomains.includes(fromDomain) || sharesOrgDomain(fromDomain, spfDomains),
+      dkimAligned: dkimDomains.some((d) => d.aligned),
+      alignmentMode: { spf: 'relaxed', dkim: 'relaxed' },
+      fromDomain,
+      reason:
+        typeof result.status?.comment === 'string' ? result.status.comment : fallbackReason,
+    };
+  } catch (err) {
+    return {
+      verdict: 'fail',
+      policy: null,
+      subdomainPolicy: null,
+      percentage: null,
+      spfAligned: false,
+      dkimAligned: false,
+      alignmentMode: { spf: 'relaxed', dkim: 'relaxed' },
+      fromDomain,
+      reason: (err as Error).message,
+    };
+  }
+}
+
+function emptyDmarcResult(fromDomain: string | null, reason: string): DmarcResult {
+  return {
+    verdict: 'none',
+    policy: null,
+    subdomainPolicy: null,
+    percentage: null,
+    spfAligned: false,
+    dkimAligned: false,
+    alignmentMode: { spf: 'relaxed', dkim: 'relaxed' },
+    fromDomain,
+    reason,
+  };
+}
+
+function normaliseDmarcVerdict(raw: unknown): DmarcResult['verdict'] {
+  if (raw === 'pass' || raw === 'fail' || raw === 'none') return raw;
+  return 'none';
+}
+
+function normaliseDmarcPolicy(raw: unknown): DmarcPolicy | null {
+  if (raw === 'none' || raw === 'quarantine' || raw === 'reject') return raw;
+  return null;
+}
+
+function sharesOrgDomain(fromDomain: string, candidates: string[]): boolean {
+  const fromOrg = organisationalDomain(fromDomain);
+  return candidates.some((c) => organisationalDomain(c) === fromOrg);
+}
+
+/**
+ * A naive organisational-domain extractor: the last two labels.
+ *
+ * This is deliberately not the Public Suffix List — PSL lookups require a
+ * large data file (1000+ suffixes) and are out of scope for v0.1. The
+ * two-label heuristic produces the right answer for the overwhelming
+ * majority of consumer and enterprise domains; the known mis-cases (ccTLDs
+ * like .co.uk, .com.br) are tracked as a v0.2 improvement.
+ */
+function organisationalDomain(domain: string): string {
+  const parts = domain.toLowerCase().split('.');
+  if (parts.length <= 2) return domain.toLowerCase();
+  return parts.slice(-2).join('.');
 }
 
 function toDkimSignatureResult(r: MailauthDkimResult): DkimSignatureResult {
