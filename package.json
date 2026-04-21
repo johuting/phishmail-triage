@@ -1,0 +1,60 @@
+{
+  "name": "phishmail-triage",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "description": "Phishing email triage tool — .eml in, defensible verdict + IOCs + MITRE mapping + Sentinel KQL out.",
+  "author": "Marvellous Ojo <ojomarvellous24@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "prepare": "husky install || true"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0",
+    "@supabase/ssr": "^0.5.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "dompurify": "^3.1.6",
+    "html-to-text": "^9.0.5",
+    "linkify-it": "^5.0.0",
+    "mailauth": "^4.6.0",
+    "mailparser": "^3.7.1",
+    "next": "14.2.35",
+    "node-html-parser": "^6.1.13",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "whoiser": "^1.18.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0",
+    "@types/linkify-it": "^5.0.0",
+    "@types/mailparser": "^3.4.4",
+    "@types/node": "^22.5.0",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.3.0",
+    "@typescript-eslint/parser": "^8.3.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.35",
+    "eslint-config-prettier": "^9.1.0",
+    "fast-check": "^3.21.0",
+    "msw": "^2.4.0",
+    "postcss": "^8.4.45",
+    "prettier": "^3.3.3",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

@@ -1,0 +1,59 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# testing
+coverage/
+playwright-report/
+test-results/
+.vitest-cache/
+
+# next.js
+.next/
+out/
+
+# production
+build/
+dist/
+
+# misc
+.DS_Store
+*.pem
+.idea/
+.vscode/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files — NEVER commit these
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# supabase
+supabase/.branches
+supabase/.temp
+supabase/.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# threat-feed caches (downloaded at runtime)
+/tmp/openphish-feed.txt
+/tmp/phishtank-feed.json
+data/cache/
+
+# user-uploaded .eml files (never persist outside Supabase)
+uploads/
+
+# Claude Code — local machine permissions, never committed
+.claude/settings.local.json
