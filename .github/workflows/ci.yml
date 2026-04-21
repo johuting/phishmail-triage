@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    name: Lint · Typecheck · Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check for leaked secrets in bundle
+        run: |
+          if grep -r -E "(sk-ant-[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]{20,})" \
+               --include='*.ts' --include='*.tsx' --include='*.js' \
+               --exclude-dir=node_modules --exclude-dir=.next .; then
+            echo "Suspected secret pattern found in source tree."
+            exit 1
+          fi
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+        env:
+          # Unit tests must not require real API keys. If any test does,
+          # it belongs in an integration tier behind an explicit env flag.
+          NODE_ENV: test
