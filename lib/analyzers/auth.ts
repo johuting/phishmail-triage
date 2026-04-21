@@ -3,16 +3,19 @@ import { dmarc as mailauthDmarc } from 'mailauth/lib/dmarc';
 import { spf as mailauthSpf } from 'mailauth/lib/spf';
 
 import type {
+  DisplayNameSpoofResult,
   DkimResult,
   DkimSignatureResult,
   DkimSignatureStatus,
   DmarcPolicy,
   DmarcResult,
+  HomoglyphResult,
   ParsedEmail,
   SpfResult,
   SpfVerdict,
 } from '@/lib/types/email';
 
+import { BRANDS, type Brand } from './auth.brand-list';
 import type { DnsResolveFn } from './dns';
 
 /**
@@ -349,5 +352,112 @@ function toDkimSignatureResult(r: MailauthDkimResult): DkimSignatureResult {
     status,
     alignedWithFrom: Boolean(statusObj?.aligned),
     reason: r.info ?? '',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Display-name spoof detection
+// ---------------------------------------------------------------------------
+
+/**
+ * Flags display-name spoofing when the From display-name claims a brand
+ * (e.g. "Microsoft Support") but the actual sending domain is not one of
+ * that brand's registered domains. See ARCHITECTURE.md §6.3.
+ *
+ * The brand list in lib/analyzers/auth.brand-list.ts is deliberately
+ * small at v0.1 — we prefer a curated 55-entry list that produces near-
+ * zero false positives over a large list that flags every mention of
+ * "Microsoft" in a sentence.
+ */
+export function detectDisplayNameSpoof(parsed: ParsedEmail): DisplayNameSpoofResult {
+  const displayName = parsed.from?.[0]?.displayName ?? null;
+  const actualDomain = parsed.fromDomain ?? null;
+
+  if (!displayName || !actualDomain) {
+    return { spoofed: false, matchedBrand: null, legitimateDomains: [], actualDomain };
+  }
+
+  const normalised = displayName.toLowerCase();
+  for (const brand of BRANDS) {
+    if (!mentionsBrand(normalised, brand)) continue;
+    if (isLegitimateForBrand(actualDomain, brand)) {
+      return { spoofed: false, matchedBrand: brand.name, legitimateDomains: [...brand.domains], actualDomain };
+    }
+    return {
+      spoofed: true,
+      matchedBrand: brand.name,
+      legitimateDomains: [...brand.domains],
+      actualDomain,
+    };
+  }
+
+  return { spoofed: false, matchedBrand: null, legitimateDomains: [], actualDomain };
+}
+
+function mentionsBrand(normalised: string, brand: Brand): boolean {
+  const candidates = [brand.name, ...brand.aliases];
+  for (const c of candidates) {
+    const needle = c.toLowerCase();
+    if (!needle) continue;
+    // Require word-boundary match so "apple" doesn't hit "pineapple".
+    const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, 'i');
+    if (re.test(normalised)) return true;
+  }
+  return false;
+}
+
+function isLegitimateForBrand(actualDomain: string, brand: Brand): boolean {
+  const lower = actualDomain.toLowerCase();
+  return brand.domains.some((d) => lower === d || lower.endsWith('.' + d));
+}
+
+// ---------------------------------------------------------------------------
+// Homoglyph detection
+// ---------------------------------------------------------------------------
+
+/**
+ * Flags IDN / homoglyph abuse when the From domain contains any codepoint
+ * outside the basic ASCII range after NFKC normalisation. mailparser has
+ * already decoded `xn--` punycode into its Unicode form by the time we
+ * see it, so a Cyrillic lookalike shows up directly as non-ASCII here.
+ *
+ * Deliberately conservative: any non-ASCII codepoint is surfaced. A more
+ * nuanced "mixed-script within a brand lookalike" check sits in v0.2.
+ */
+export function detectHomoglyph(parsed: ParsedEmail): HomoglyphResult {
+  const fromDomain = parsed.fromDomain ?? null;
+  if (!fromDomain) {
+    return {
+      suspicious: false,
+      fromDomain: null,
+      punycode: null,
+      normalised: null,
+      nonAsciiCodepoints: [],
+    };
+  }
+
+  const normalised = fromDomain.normalize('NFKC');
+  const nonAsciiCodepoints: number[] = [];
+  for (const ch of normalised) {
+    const cp = ch.codePointAt(0);
+    if (cp !== undefined && cp > 0x7f) nonAsciiCodepoints.push(cp);
+  }
+
+  let punycode: string | null = null;
+  if (nonAsciiCodepoints.length > 0) {
+    try {
+      punycode = new URL(`http://${fromDomain}`).hostname;
+    } catch {
+      punycode = null;
+    }
+  }
+
+  return {
+    suspicious: nonAsciiCodepoints.length > 0,
+    fromDomain,
+    punycode,
+    normalised,
+    nonAsciiCodepoints,
   };
 }
