@@ -1,0 +1,25 @@
+Return-Path: <newsletter@trusted.example>
+Received: from mail.trusted.example (mail.trusted.example [198.51.100.88])
+	by mx.example.com (Postfix) with ESMTPS id GGG777
+	for <soc@example.com>; Fri, 19 Apr 2026 14:00:05 +0000
+Authentication-Results: mx.example.com;
+	spf=pass (sender IP 198.51.100.88 is permitted) smtp.mailfrom=trusted.example;
+	dkim=pass (signature verified) header.d=trusted.example;
+	dmarc=pass action=none header.from=trusted.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trusted.example;
+	s=mail; t=1745070000;
+	bh=XUFAKnbT+NmRjKQeNjmZT9yHkJvvqmSjE0Do+IBCakE=;
+	h=From:To:Subject:Date:Message-ID;
+	b=fakesignaturebutstructurallyvalidfakesignaturebutstructurallyvali
+	 dfakesignaturebutstructurallyvalidfakesignaturebutstructurallyvalid
+From: "Trusted Sender" <newsletter@trusted.example>
+To: <soc@example.com>
+Subject: Weekly security digest
+Date: Fri, 19 Apr 2026 14:00:00 +0000
+Message-ID: <dkim-pass@trusted.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+This fixture represents a legitimately signed message. The actual
+cryptographic verification is exercised via a mocked DNS resolver
+in the auth-analyser integration tests - no live DNS is required.

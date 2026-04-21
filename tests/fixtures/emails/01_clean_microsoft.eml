@@ -1,0 +1,32 @@
+Return-Path: <account-security-noreply@accountprotection.microsoft.com>
+Received: from NAM10-BN7-obe.outbound.protection.outlook.com (mail-bn7nam10on2041.outbound.protection.outlook.com [40.107.92.41])
+	by mx.example.com (Postfix) with ESMTPS id 4ZQ1234567
+	for <soc@example.com>; Fri, 19 Apr 2026 14:00:05 +0000
+Authentication-Results: mx.example.com;
+	spf=pass (sender IP is 40.107.92.41) smtp.mailfrom=accountprotection.microsoft.com;
+	dkim=pass (signature was verified) header.d=microsoft.com;
+	dmarc=pass action=none header.from=microsoft.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+	s=selector1; t=1745070000;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version;
+	b=abcd1234efgh5678ijkl9012mnop3456qrst7890uvwxABCDEFGH12345678
+From: "Microsoft account team" <account-security-noreply@accountprotection.microsoft.com>
+To: <soc@example.com>
+Subject: Microsoft account security info verification
+Date: Fri, 19 Apr 2026 14:00:00 +0000
+Message-ID: <1a2b3c4d-5e6f-7890-abcd-ef1234567890@DM6PR10MB4321.namprd10.prod.outlook.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi,
+
+We added a new way to sign in to your Microsoft account. You can now
+sign in with your email address, phone number, or Skype ID.
+
+If this wasn't you, please visit the Recent activity page to review
+recent sign-ins.
+
+Thanks,
+The Microsoft account team

@@ -1,0 +1,24 @@
+Return-Path: <support@invoices.example>
+Received: from mail.invoices.example (mail.invoices.example [198.51.100.77])
+	by mx.example.com (Postfix) with ESMTPS id FFF666
+	for <soc@example.com>; Fri, 19 Apr 2026 14:00:05 +0000
+Authentication-Results: mx.example.com;
+	spf=fail (sender IP 198.51.100.77 not permitted) smtp.mailfrom=invoices.example;
+	dkim=fail (signature did not verify) header.d=invoices.example;
+	dmarc=fail action=quarantine header.from=invoices.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=invoices.example;
+	s=mail; t=1745070000;
+	bh=MISMATCHEDBODYHASHMISMATCHEDBODYHASHMISMATCHEDBODYHASH=;
+	h=From:To:Subject:Date:Message-ID;
+	b=TAMPEREDSIGNATURETAMPEREDSIGNATURETAMPEREDSIGNATURETAMPERED
+From: "Billing" <support@invoices.example>
+To: <soc@example.com>
+Subject: Invoice #8842 - action required
+Date: Fri, 19 Apr 2026 14:00:00 +0000
+Message-ID: <dkim-fail@invoices.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+The body of this message was modified in transit after the DKIM
+signature was generated, so the body hash will not match. Reviewers
+should see dkim=fail from the pipeline.

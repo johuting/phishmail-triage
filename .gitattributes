@@ -1,0 +1,5 @@
+# .eml fixtures are treated as binary so git never rewrites line endings.
+# DKIM verifies against on-the-wire CRLF bytes; LF/CRLF drift silently
+# invalidates signatures.
+tests/fixtures/emails/** binary
+tests/fixtures/injection/** binary

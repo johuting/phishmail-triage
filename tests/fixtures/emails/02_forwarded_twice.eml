@@ -1,0 +1,60 @@
+Return-Path: <reports@example.com>
+Received: from mail.example.com (mail.example.com [198.51.100.10])
+	by mx.soc.example.com (Postfix) with ESMTPS id AAA111
+	for <soc@soc.example.com>; Fri, 19 Apr 2026 15:00:00 +0000
+From: "Reporter" <alice@example.com>
+To: <soc@soc.example.com>
+Subject: Fwd: Fwd: URGENT invoice payment
+Date: Fri, 19 Apr 2026 15:00:00 +0000
+Message-ID: <wrap-outer@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="OUTER"
+
+--OUTER
+Content-Type: text/plain; charset="utf-8"
+
+Forwarding this to the SOC — the attached original looks like phishing.
+
+--OUTER
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="middle.eml"
+
+Return-Path: <forward-user@example.com>
+Received: from relay.example.com (relay.example.com [192.0.2.10])
+	by mail.example.com (Postfix) with ESMTPS id BBB222
+	for <alice@example.com>; Fri, 19 Apr 2026 14:30:00 +0000
+From: "Carol" <carol@example.com>
+To: "Alice" <alice@example.com>
+Subject: Fwd: URGENT invoice payment
+Date: Fri, 19 Apr 2026 14:30:00 +0000
+Message-ID: <wrap-middle@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MIDDLE"
+
+--MIDDLE
+Content-Type: text/plain; charset="utf-8"
+
+Did you send this? Looks dodgy.
+
+--MIDDLE
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="original.eml"
+
+Return-Path: <ceo-imposter@attacker.example>
+Received: from suspicious.example (suspicious.example [203.0.113.99])
+	by relay.example.com (Postfix) with ESMTP id CCC333
+	for <carol@example.com>; Fri, 19 Apr 2026 13:00:00 +0000
+From: "CEO" <ceo-imposter@attacker.example>
+To: "Carol" <carol@example.com>
+Subject: URGENT invoice payment
+Date: Fri, 19 Apr 2026 13:00:00 +0000
+Message-ID: <original@attacker.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Carol, wire GBP 48,500 to the account in the attached invoice today.
+Do not call to confirm - I am in a board meeting. CEO.
+
+--MIDDLE--
+
+--OUTER--

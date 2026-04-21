@@ -1,0 +1,13 @@
+Return-Path: <bounces@relay.example>
+Received: from relay.example (relay.example [203.0.113.50])
+	by mx.example.com (Postfix) with ESMTP id DDD444
+	for <soc@example.com>; Fri, 19 Apr 2026 14:00:05 +0000
+To: <soc@example.com>
+Subject: Anonymous report
+Date: Fri, 19 Apr 2026 14:00:00 +0000
+Message-ID: <no-from@relay.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+A message with no From header. Most MTAs add one; its absence is a
+strong anomaly on its own.

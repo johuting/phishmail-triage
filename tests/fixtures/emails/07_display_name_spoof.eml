@@ -1,0 +1,25 @@
+Return-Path: <alerts@random.ru>
+Received: from mx.random.ru (mx.random.ru [203.0.113.210])
+	by mx.example.com (Postfix) with ESMTP id HHH888
+	for <victim@example.com>; Fri, 19 Apr 2026 14:00:05 +0000
+Authentication-Results: mx.example.com;
+	spf=fail smtp.mailfrom=random.ru;
+	dkim=none;
+	dmarc=fail action=quarantine header.from=random.ru
+From: "Microsoft Support" <alerts@random.ru>
+To: <victim@example.com>
+Subject: Your Microsoft 365 account will be suspended
+Date: Fri, 19 Apr 2026 14:00:00 +0000
+Message-ID: <spoof@random.ru>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We have detected unusual activity on your Microsoft 365 account.
+Your account will be <b>suspended in 24 hours</b> unless you verify
+your identity immediately.</p>
+<p><a href="https://random.ru/verify">Verify your account</a></p>
+<p>Microsoft Account Team</p>
+</body></html>

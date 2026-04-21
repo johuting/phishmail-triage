@@ -1,0 +1,20 @@
+Return-Path: <noreply@dodgy.example>
+Received: from dodgy.example (dodgy.example [203.0.113.99])
+	by mx.example.com (Postfix) with ESMTP id EEE555
+	for <soc@example.com>; Fri, 19 Apr 2026 14:00:05 +0000
+From: "Dodgy Sender" <noreply@dodgy.example>
+To: <soc@example.com>
+Subject: Malformed MIME - boundary mismatch
+Date: Fri, 19 Apr 2026 14:00:00 +0000
+Message-ID: <malformed@dodgy.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="DECLARED"
+
+--NOT-THE-DECLARED-BOUNDARY
+Content-Type: text/plain; charset="utf-8"
+
+This part uses a boundary that does not match the one declared in
+the Content-Type header, so strict parsers will fail over. The
+parser should degrade gracefully rather than crash.
+
+--WRONG-BOUNDARY--

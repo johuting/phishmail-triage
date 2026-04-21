@@ -1,0 +1,21 @@
+Return-Path: <security@xn--pple-43d.com>
+Received: from mx.xn--pple-43d.com (mx.xn--pple-43d.com [198.51.100.222])
+	by mx.example.com (Postfix) with ESMTP id III999
+	for <victim@example.com>; Fri, 19 Apr 2026 14:00:05 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=xn--pple-43d.com;
+	dkim=pass header.d=xn--pple-43d.com;
+	dmarc=pass action=none header.from=xn--pple-43d.com
+From: "Apple ID Security" <security@xn--pple-43d.com>
+To: <victim@example.com>
+Subject: Your Apple ID was signed in from a new device
+Date: Fri, 19 Apr 2026 14:00:00 +0000
+Message-ID: <homoglyph@xn--pple-43d.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Reviewer note: the From domain above is the punycode form of an IDN
+whose Unicode decoding replaces the first Latin "a" in "apple.com"
+with a Cyrillic lookalike (U+0430). The homoglyph analyser should
+flag non-ASCII codepoints after decoding, even though all headers
+are pure ASCII on the wire.
