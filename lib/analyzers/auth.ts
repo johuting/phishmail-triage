@@ -1,6 +1,10 @@
+import { dkimVerify } from 'mailauth/lib/dkim/verify';
 import { spf as mailauthSpf } from 'mailauth/lib/spf';
 
 import type {
+  DkimResult,
+  DkimSignatureResult,
+  DkimSignatureStatus,
   ParsedEmail,
   SpfResult,
   SpfVerdict,
@@ -123,4 +127,93 @@ function normaliseVerdict(raw: unknown): SpfVerdict {
     return raw as SpfVerdict;
   }
   return 'none';
+}
+
+// ---------------------------------------------------------------------------
+// DKIM
+// ---------------------------------------------------------------------------
+
+/**
+ * Verifies every DKIM signature on a parsed email.
+ *
+ * parsed.raw is already CRLF-normalised by lib/parsers/parseEmail.ts — the
+ * brief (and mailauth) require on-the-wire CRLF bytes for signature
+ * verification, so re-emitting from the parsed tree would silently
+ * invalidate signatures.
+ *
+ * Output verdict semantics (ARCHITECTURE.md §6.3):
+ *   none  — no DKIM-Signature header present
+ *   pass  — at least one signature verified
+ *   fail  — signatures present, none verified
+ */
+export async function verifyDkim(
+  parsed: ParsedEmail,
+  resolver: DnsResolveFn,
+): Promise<DkimResult> {
+  try {
+    const result = await dkimVerify(parsed.raw, { resolver });
+    const rawResults = (result.results ?? []) as MailauthDkimResult[];
+
+    // mailauth always emits at least one results entry. When there is no
+    // DKIM-Signature header at all, that entry is a placeholder with
+    // status.result='none' and no signingDomain — surface this as
+    // verdict='none' with zero signatures.
+    const realSignatures = rawResults.filter(
+      (r) => typeof r.signingDomain === 'string' && r.signingDomain.length > 0,
+    );
+    if (realSignatures.length === 0) return { verdict: 'none', signatures: [] };
+
+    const signatures = realSignatures.map(toDkimSignatureResult);
+    const anyPassed = signatures.some((s) => s.status === 'pass');
+    return { verdict: anyPassed ? 'pass' : 'fail', signatures };
+  } catch (err) {
+    return {
+      verdict: 'fail',
+      signatures: [
+        {
+          signingDomain: parsed.fromDomain ?? '',
+          selector: '',
+          status: 'temperror',
+          alignedWithFrom: false,
+          reason: (err as Error).message,
+        },
+      ],
+    };
+  }
+}
+
+const DKIM_STATUSES: readonly DkimSignatureStatus[] = [
+  'pass',
+  'fail',
+  'neutral',
+  'none',
+  'permerror',
+  'temperror',
+] as const;
+
+interface MailauthDkimResult {
+  signingDomain?: string;
+  selector?: string;
+  /**
+   * `status.aligned` is a string (the aligned domain) when the signing
+   * domain aligns with From, or falsy/undefined when it does not.
+   */
+  status?: { result?: string; aligned?: string | boolean } | string;
+  info?: string;
+}
+
+function toDkimSignatureResult(r: MailauthDkimResult): DkimSignatureResult {
+  const statusObj = typeof r.status === 'object' && r.status !== null ? r.status : null;
+  const rawStatus = statusObj?.result ?? (typeof r.status === 'string' ? r.status : undefined);
+  const status: DkimSignatureStatus =
+    typeof rawStatus === 'string' && (DKIM_STATUSES as readonly string[]).includes(rawStatus)
+      ? (rawStatus as DkimSignatureStatus)
+      : 'permerror';
+  return {
+    signingDomain: r.signingDomain ?? '',
+    selector: r.selector ?? '',
+    status,
+    alignedWithFrom: Boolean(statusObj?.aligned),
+    reason: r.info ?? '',
+  };
 }
