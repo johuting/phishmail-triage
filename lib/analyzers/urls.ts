@@ -114,6 +114,11 @@ function accumulate(
     if (label && !existing.labelMismatch) {
       existing.labelMismatch = labelDiffersFromHost(label, existing.host);
     }
+    // Preserve the longest redirect chain observed across all occurrences:
+    // a bare plaintext URL hits with chain=[bare] while the same URL
+    // appearing Safelinks-wrapped in HTML hits with chain=[wrapped, bare],
+    // and the scoring layer needs the unwrap count.
+    if (normalised.chain.length > existing.chain.length) existing.chain = normalised.chain;
     return;
   }
   const labels = label ? [label] : [];

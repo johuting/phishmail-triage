@@ -1,0 +1,32 @@
+Return-Path: <campaign@marketing.example>
+Received: from mail.marketing.example (mail.marketing.example [198.51.100.30])
+	by mx.example.com (Postfix) with ESMTPS id JJJ000
+	for <recipient@example.com>; Fri, 19 Apr 2026 14:00:05 +0000
+From: "Security Alerts" <alerts@marketing.example>
+To: <recipient@example.com>
+Subject: Your account requires immediate verification
+Date: Fri, 19 Apr 2026 14:00:00 +0000
+Message-ID: <urls-rich@marketing.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="URLS"
+
+--URLS
+Content-Type: text/plain; charset="utf-8"
+
+Please visit https://bit.ly/abc123 for details, then verify at
+https://microsoft.com.login.update.attacker.example/account/verify
+within 24 hours to avoid suspension. Unsubscribe: https://marketing.example/out?utm_source=q2campaign&utm_medium=email
+
+--URLS
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Please visit <a href="https://bit.ly/abc123">our partner site</a>.</p>
+<p>Verify your account at
+<a href="https://na01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fmicrosoft.com.login.update.attacker.example%2Faccount%2Fverify&amp;data=abc">
+https://account.microsoft.com/verify</a>
+within 24 hours.</p>
+<p>Or click <a href="https://random-phish.zip/confirm">here to confirm</a>.</p>
+</body></html>
+
+--URLS--

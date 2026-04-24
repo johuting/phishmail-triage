@@ -1,0 +1,26 @@
+Return-Path: <hr@partners.example>
+Received: from mail.partners.example (mail.partners.example [198.51.100.44])
+	by mx.example.com (Postfix) with ESMTPS id KKK111
+	for <employee@example.com>; Fri, 19 Apr 2026 14:00:05 +0000
+From: "HR Team" <hr@partners.example>
+To: <employee@example.com>
+Subject: Updated employment policy - action required
+Date: Fri, 19 Apr 2026 14:00:00 +0000
+Message-ID: <docm-attachment@partners.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="DOCM"
+
+--DOCM
+Content-Type: text/plain; charset="utf-8"
+
+Please review and sign the attached updated employment policy. You
+will need to enable macros to access the signature fields.
+
+--DOCM
+Content-Type: application/vnd.ms-word.document.macroenabled.12; name="policy.docm"
+Content-Disposition: attachment; filename="policy.docm"
+Content-Transfer-Encoding: base64
+
+UEsDBBQAAAAIAAAAAAAAAFBLAwQUAAAACAAAAAAAAABQSwMEFAAAAAgAAAAAAAAAUEsDBBQAAAAIAAAAAAAAAA==
+
+--DOCM--
