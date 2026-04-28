@@ -85,6 +85,7 @@ export async function persistCase(inputs: PersistInputs): Promise<PersistResult>
       processing_ms: processingMs,
       tool_version: report.toolVersion,
       prompt_version: report.promptVersion,
+      report_json: report,
       redacted: false,
     })
     .select('id')
