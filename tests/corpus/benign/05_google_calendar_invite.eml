@@ -1,0 +1,27 @@
+Return-Path: <calendar-server@google.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com [209.85.220.41])
+	by mx.example.com (Postfix) with ESMTPS id GC001;
+	Tue, 22 Apr 2026 08:15:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com;
+	dmarc=pass action=none header.from=google.com
+From: "Alex Chen" <alex@example.com>
+Reply-To: "Alex Chen" <alex@example.com>
+To: <user@example.com>
+Subject: Sprint planning - Tue Apr 22, 2026 10am
+Date: Tue, 22 Apr 2026 08:15:00 +0000
+Message-ID: <calendar.event.abcdef@google.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+You have been invited to:
+
+  Sprint planning
+  Tuesday, 22 April 2026 from 10:00 AM to 11:00 AM (EDT)
+  Joining info: https://meet.google.com/abc-defg-hij
+
+Organizer: Alex Chen
+Guests: user@example.com
+
+This is a courtesy reminder from Google Calendar.

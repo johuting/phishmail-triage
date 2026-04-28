@@ -1,0 +1,32 @@
+Return-Path: <noreply@td.com>
+Received: from mail.td.com (mail.td.com [198.51.100.99])
+	by mx.example.com (Postfix) with ESMTPS id TD001;
+	Fri, 25 Apr 2026 10:42:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=td.com;
+	dkim=pass header.d=td.com;
+	dmarc=pass action=none header.from=td.com
+From: "TD Canada Trust" <alerts@td.com>
+To: <customer@example.com>
+Subject: TD account alert: large transaction
+Date: Fri, 25 Apr 2026 10:42:00 +0000
+Message-ID: <td-alert-2026042510@td.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+A transaction of $1,250.00 CAD was posted to your account ending in
+**** on April 25, 2026.
+
+If you authorised this, no action is needed.
+
+If you did not, sign in to EasyWeb to review your transactions:
+
+  https://easyweb.td.com
+
+You can also call the number on the back of your card. Do not
+follow links from emails you don't recognise.
+
+Sincerely,
+TD Canada Trust

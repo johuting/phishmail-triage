@@ -1,0 +1,28 @@
+Return-Path: <bounce-receipts@stripe.com>
+Received: from outbound-smtp.stripe.com (outbound-smtp.stripe.com [54.187.205.124])
+	by mx.example.com (Postfix) with ESMTPS id ST001;
+	Mon, 21 Apr 2026 14:32:11 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=stripe.com;
+	dkim=pass header.d=stripe.com;
+	dmarc=pass action=none header.from=stripe.com
+From: "Stripe" <receipts@stripe.com>
+To: <ops@example.com>
+Subject: Receipt from Acme Corp - $42.00
+Date: Mon, 21 Apr 2026 14:32:00 +0000
+Message-ID: <ch_3OQRz2KxEj1@stripe.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Receipt from Acme Corp
+
+Amount paid: $42.00
+Date paid: April 21, 2026
+Payment method: Visa ending in <cc>
+
+View receipt online:
+  https://pay.stripe.com/receipts/acct_abc/ch_3OQRz2KxEj1/rcpt_def
+
+If you have questions, contact help@stripe.com.
+
+Stripe, Inc.

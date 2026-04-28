@@ -1,0 +1,27 @@
+Return-Path: <calendar@external-vendor.example>
+Received: from mail.external-vendor.example (mail.external-vendor.example [198.51.100.131])
+	by mx.example.com (Postfix) with ESMTPS id CL001;
+	Wed, 23 Apr 2026 13:00:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=external-vendor.example;
+	dkim=pass header.d=external-vendor.example;
+	dmarc=pass action=none header.from=external-vendor.example
+From: "Acme Demo" <calendar@external-vendor.example>
+To: <user@example.com>
+Subject: Confirm your demo: action required by EOD
+Date: Wed, 23 Apr 2026 13:00:00 +0000
+Message-ID: <demo-confirm-2026042313@external-vendor.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+You signed up for a demo of Acme on Thursday at 11am. Please confirm
+your spot today by clicking below — unconfirmed slots are released
+to other customers at end of day.
+
+  https://external-vendor.example/confirm/abc123
+
+If you didn't sign up for this demo, ignore this email.
+
+Acme Sales Team

@@ -1,0 +1,26 @@
+Return-Path: <delivery@dhl-shipping.example>
+Received: from mx.dhl-shipping.example (mx.dhl-shipping.example [203.0.113.82])
+	by mx.example.com (Postfix) with ESMTP id DH001;
+	Tue, 22 Apr 2026 12:00:00 +0000
+Authentication-Results: mx.example.com;
+	spf=fail smtp.mailfrom=dhl-shipping.example;
+	dkim=fail header.d=dhl-shipping.example;
+	dmarc=fail action=quarantine header.from=dhl-shipping.example
+From: "DHL Express" <delivery@dhl-shipping.example>
+To: <victim@example.com>
+Subject: Your DHL package could not be delivered
+Date: Tue, 22 Apr 2026 12:00:00 +0000
+Message-ID: <dhl-2026042212@dhl-shipping.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Dear customer,</p>
+<p>We attempted to deliver your DHL package today but the address
+information was incomplete.</p>
+<p>Please confirm your delivery address and pay a redelivery fee of
+$2.99 to schedule a new delivery within the next 24 hours:</p>
+<p><a href="https://dhl-shipping.example/redelivery/confirm">Confirm address and pay</a></p>
+<p>Tracking #: DHL-7821649932</p>
+<p>DHL Express Customer Service</p>
+</body></html>

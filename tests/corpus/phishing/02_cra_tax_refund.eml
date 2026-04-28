@@ -1,0 +1,27 @@
+Return-Path: <noreply@cra-refund.example>
+Received: from mx.cra-refund.example (mx.cra-refund.example [203.0.113.55])
+	by mx.example.com (Postfix) with ESMTP id CR002;
+	Mon, 21 Apr 2026 11:30:00 +0000
+Authentication-Results: mx.example.com;
+	spf=fail smtp.mailfrom=cra-refund.example;
+	dkim=fail header.d=cra-refund.example;
+	dmarc=fail action=reject header.from=cra-refund.example
+From: "Canada Revenue Agency" <refunds@cra-refund.example>
+To: <victim@example.com>
+Subject: Your CRA tax refund of $1,287.42 is ready
+Date: Mon, 21 Apr 2026 11:30:00 +0000
+Message-ID: <cra-refund-2026042111@cra-refund.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Dear taxpayer,</p>
+<p>You are eligible for a tax refund of <b>$1,287.42 CAD</b> from the
+Canada Revenue Agency.</p>
+<p>To claim your refund, please log in and verify your account details
+within 24 hours:</p>
+<p><a href="https://cra-refund.example/refund/claim">Claim your refund</a></p>
+<p>If you fail to claim within 24 hours, the refund will be returned
+to the Treasury.</p>
+<p>Canada Revenue Agency</p>
+</body></html>

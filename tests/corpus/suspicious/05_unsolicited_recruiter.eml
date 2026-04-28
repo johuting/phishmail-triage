@@ -1,0 +1,27 @@
+Return-Path: <talent@careers-pro.example>
+Received: from mail.careers-pro.example (mail.careers-pro.example [198.51.100.122])
+	by mx.example.com (Postfix) with ESMTPS id CR001;
+	Wed, 23 Apr 2026 09:45:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=careers-pro.example;
+	dkim=none;
+	dmarc=none
+From: "Sarah from CareersPro" <talent@careers-pro.example>
+Reply-To: <sarah.k@personalmail.example>
+To: <user@example.com>
+Subject: Quick question about your background
+Date: Wed, 23 Apr 2026 09:45:00 +0000
+Message-ID: <recruiter-2026042309@careers-pro.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+I'm Sarah from CareersPro and I came across your profile. We have
+a remote opportunity that looks like a strong fit for your skills.
+
+Could you share an updated resume? You can reply to this email or
+send it to my personal address: sarah.k@personalmail.example
+
+Looking forward to connecting,
+Sarah

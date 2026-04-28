@@ -1,0 +1,29 @@
+Return-Path: <bounces@cisecurity.org>
+Received: from mail.cisecurity.org (mail.cisecurity.org [198.51.100.220])
+	by mx.example.com (Postfix) with ESMTPS id CI001;
+	Thu, 24 Apr 2026 15:00:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=cisecurity.org;
+	dkim=pass header.d=cisecurity.org;
+	dmarc=pass action=none header.from=cisecurity.org
+From: "CIS Advisory" <newsletter@cisecurity.org>
+To: <subscriber@example.com>
+Subject: This week's CIS security advisories
+Date: Thu, 24 Apr 2026 15:00:00 +0000
+Message-ID: <cis-2026-w17@cisecurity.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Three new advisories this week:
+
+- CVE-2026-1234: Microsoft Exchange unauthenticated RCE (critical)
+- CVE-2026-1235: PostgreSQL privilege escalation (high)
+- CVE-2026-1240: nginx HTTP/3 buffer overflow (high)
+
+Read the full advisories at:
+  https://www.cisecurity.org/advisory/2026
+
+You're receiving this because you subscribed to the weekly digest.
+Unsubscribe at any time from your account settings.

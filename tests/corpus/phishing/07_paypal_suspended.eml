@@ -1,0 +1,26 @@
+Return-Path: <service@paypal-secure.example>
+Received: from mx.paypal-secure.example (mx.paypal-secure.example [203.0.113.103])
+	by mx.example.com (Postfix) with ESMTP id PP001;
+	Wed, 23 Apr 2026 09:00:00 +0000
+Authentication-Results: mx.example.com;
+	spf=fail smtp.mailfrom=paypal-secure.example;
+	dkim=fail header.d=paypal-secure.example;
+	dmarc=fail action=quarantine header.from=paypal-secure.example
+From: "PayPal" <service@paypal-secure.example>
+To: <victim@example.com>
+Subject: Your PayPal account has been suspended
+Date: Wed, 23 Apr 2026 09:00:00 +0000
+Message-ID: <paypal-suspend-2026042309@paypal-secure.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Dear PayPal Customer,</p>
+<p>We have suspended your PayPal account due to suspicious activity.
+You will not be able to send or receive money until you confirm your
+account details.</p>
+<p><a href="https://paypal-secure.example/login/restore-account">Restore my account</a></p>
+<p>If you do not restore your account within 48 hours, it will be
+permanently terminated.</p>
+<p>PayPal Account Services</p>
+</body></html>

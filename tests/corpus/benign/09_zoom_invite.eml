@@ -1,0 +1,26 @@
+Return-Path: <no-reply@zoom.us>
+Received: from mail.zoom.us (mail.zoom.us [3.232.169.81])
+	by mx.example.com (Postfix) with ESMTPS id ZM001;
+	Wed, 23 Apr 2026 14:30:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=zoom.us;
+	dkim=pass header.d=zoom.us;
+	dmarc=pass action=none header.from=zoom.us
+From: "Bob Smith" <bob@example.com>
+To: <user@example.com>
+Subject: Bob Smith's Zoom Meeting at 3:00 PM
+Date: Wed, 23 Apr 2026 14:30:00 +0000
+Message-ID: <zm-invite-abc123@zoom.us>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Bob Smith is inviting you to a scheduled Zoom meeting.
+
+Topic: Quarterly Review
+Time: Apr 23, 2026 03:00 PM Eastern Time (US and Canada)
+
+Join Zoom Meeting:
+  https://us02web.zoom.us/j/12345678901
+
+Meeting ID: 123 4567 8901
+Passcode: 425119

@@ -1,0 +1,36 @@
+Return-Path: <jobs@careers-recruiting.example>
+Received: from mx.careers-recruiting.example (mx.careers-recruiting.example [203.0.113.130])
+	by mx.example.com (Postfix) with ESMTP id DE001;
+	Thu, 24 Apr 2026 14:00:00 +0000
+Authentication-Results: mx.example.com;
+	spf=fail smtp.mailfrom=careers-recruiting.example;
+	dkim=none;
+	dmarc=fail action=quarantine header.from=careers-recruiting.example
+From: "Job Applications" <jobs@careers-recruiting.example>
+To: <hr@example.com>
+Subject: Application for Senior Engineer position
+Date: Thu, 24 Apr 2026 14:00:00 +0000
+Message-ID: <fake-resume-2026042414@careers-recruiting.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MIXED02"
+
+--MIXED02
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+Please find my resume attached for the Senior Engineer position
+posted on your careers page. Looking forward to hearing from you.
+
+Thanks,
+Applicant
+
+--MIXED02
+Content-Type: application/octet-stream; name="resume.pdf.exe"
+Content-Disposition: attachment; filename="resume.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFt
+
+--MIXED02--

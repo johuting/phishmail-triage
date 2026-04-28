@@ -1,0 +1,23 @@
+Return-Path: <no-reply@dropbox-share.example>
+Received: from mail.dropbox-share.example (mail.dropbox-share.example [198.51.100.85])
+	by mx.example.com (Postfix) with ESMTPS id DB001;
+	Mon, 21 Apr 2026 16:30:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=dropbox-share.example;
+	dkim=none;
+	dmarc=fail action=none header.from=dropbox-share.example
+From: "Dropbox Sharing" <no-reply@dropbox-share.example>
+To: <user@example.com>
+Subject: Alex shared "Q2-budget.xlsx" with you
+Date: Mon, 21 Apr 2026 16:30:00 +0000
+Message-ID: <dropbox-share-2026042116@dropbox-share.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Alex (alex@example.com) shared a file with you:</p>
+<p><strong>Q2-budget.xlsx</strong></p>
+<p><a href="https://dropbox-share.example/s/abcdef123456/Q2-budget.xlsx">View file</a></p>
+<p>This link will expire in 7 days. If you don't recognise this share,
+ignore this email.</p>
+</body></html>

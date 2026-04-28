@@ -1,0 +1,27 @@
+Return-Path: <bounces@slack.com>
+Received: from mailer.slack.com (mailer.slack.com [13.225.42.18])
+	by mx.example.com (Postfix) with ESMTPS id SL001;
+	Mon, 21 Apr 2026 17:00:08 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=slack.com;
+	dkim=pass header.d=slack.com;
+	dmarc=pass action=none header.from=slack.com
+From: "Slack" <feedback@slack.com>
+To: <user@example.com>
+Subject: 3 unread messages in #engineering
+Date: Mon, 21 Apr 2026 17:00:00 +0000
+Message-ID: <slack-digest-2026042117@slack.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+You have 3 unread messages from your workspace.
+
+#engineering
+- Alex: Has anyone seen the staging deploy fail?
+- Bob: PR #142 is ready for review whenever
+- Carol: Quick standup at 10?
+
+Open Slack:
+  https://example-workspace.slack.com/archives/C123ABC
+
+You can change your notification preferences any time.

@@ -1,0 +1,27 @@
+Return-Path: <noreply@canada-post.example>
+Received: from mx.canada-post.example (mx.canada-post.example [203.0.113.155])
+	by mx.example.com (Postfix) with ESMTP id CP001;
+	Fri, 25 Apr 2026 15:30:00 +0000
+Authentication-Results: mx.example.com;
+	spf=fail smtp.mailfrom=canada-post.example;
+	dkim=none;
+	dmarc=fail action=quarantine header.from=canada-post.example
+From: "Canada Post" <noreply@canada-post.example>
+To: <victim@example.com>
+Subject: We attempted to deliver your parcel - $1.95 redelivery fee
+Date: Fri, 25 Apr 2026 15:30:00 +0000
+Message-ID: <cp-redel-2026042515@canada-post.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Dear customer,</p>
+<p>We attempted to deliver your parcel today but no one was home.
+To schedule a redelivery, please pay the redelivery fee of $1.95
+within 24 hours:</p>
+<p><a href="https://canada-post.example/redelivery/login/pay">Pay redelivery fee</a></p>
+<p>If the fee is not paid within 24 hours, the parcel will be
+returned to the sender.</p>
+<p>Tracking #: CP-738291</p>
+<p>Canada Post Customer Service</p>
+</body></html>

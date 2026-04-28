@@ -1,0 +1,31 @@
+Return-Path: <noreply@github.com>
+Received: from github-smtp2-ext6.iad.github.net (github-smtp2-ext6.iad.github.net [192.30.252.196])
+	by mx.example.com (Postfix) with ESMTPS id GH001;
+	Mon, 21 Apr 2026 09:00:05 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=github.com;
+	dkim=pass header.d=github.com;
+	dmarc=pass action=none header.from=github.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com; s=pf2014;
+	t=1745222400; bh=valid_bh; h=From:To:Subject:Date; b=valid_sig
+From: "Carol via GitHub" <notifications@github.com>
+Reply-To: "owner/repo" <reply+ABCD12345@reply.github.com>
+To: <dev@example.com>
+Subject: [owner/repo] PR #142 ready for review
+Date: Mon, 21 Apr 2026 09:00:00 +0000
+Message-ID: <pr-142@github.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Carol opened pull request #142 in owner/repo:
+
+  feat: add idempotency key to webhook handler
+
+You are receiving this because you are subscribed to this thread.
+Reply directly to this email to comment on the pull request, or
+view it on GitHub:
+
+  https://github.com/owner/repo/pull/142
+
+--
+You can unsubscribe at https://github.com/notifications/...

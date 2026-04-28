@@ -1,0 +1,26 @@
+Return-Path: <renewals@hosting-co.example>
+Received: from mail.hosting-co.example (mail.hosting-co.example [198.51.100.108])
+	by mx.example.com (Postfix) with ESMTPS id HC001;
+	Tue, 22 Apr 2026 11:00:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=hosting-co.example;
+	dkim=pass header.d=hosting-co.example;
+	dmarc=pass action=none header.from=hosting-co.example
+From: "Hosting Co Renewals" <renewals@hosting-co.example>
+Reply-To: <billing@payments.example>
+To: <user@example.com>
+Subject: Your domain expires in 3 days - renew now
+Date: Tue, 22 Apr 2026 11:00:00 +0000
+Message-ID: <renewal-2026042211@hosting-co.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Reminder: your domain "example.com" expires in 3 days.
+
+Renew now to avoid service interruption:
+  https://hosting-co.example/renew?domain=example.com
+
+If you don't renew before April 25, 2026, your site and email may
+go offline.
+
+Hosting Co Billing

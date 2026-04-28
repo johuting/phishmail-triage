@@ -1,0 +1,33 @@
+Return-Path: <david.k@ceo-mail.example>
+Received: from relay.ceo-mail.example (relay.ceo-mail.example [203.0.113.66])
+	by mx.example.com (Postfix) with ESMTP id BE001;
+	Mon, 21 Apr 2026 14:55:00 +0000
+Authentication-Results: mx.example.com;
+	spf=fail smtp.mailfrom=ceo-mail.example;
+	dkim=none;
+	dmarc=fail action=quarantine header.from=ceo-mail.example
+From: "David Kim, CEO" <david.k@ceo-mail.example>
+Reply-To: "David Kim" <david.kim.exec@personalmail.example>
+To: "Finance Lead" <finance.lead@example.com>
+Subject: Urgent payment - confidential
+Date: Mon, 21 Apr 2026 14:55:00 +0000
+Message-ID: <bec-2026042114@ceo-mail.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+I need your help with an urgent wire transfer. We're acquiring a
+small competitor and the deal is closing today. I need you to wire
+USD 87,500 to the account in the attachment.
+
+Please do not call me to confirm — I am in a board meeting and
+cannot answer. Reply by email when the wire is on its way.
+
+This is strictly confidential. Do not discuss with anyone else
+on the team.
+
+Thanks,
+David Kim
+CEO
+Sent from my iPhone

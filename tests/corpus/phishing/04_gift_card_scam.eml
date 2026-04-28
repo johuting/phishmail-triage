@@ -1,0 +1,31 @@
+Return-Path: <hr@hr-portal.example>
+Received: from mx.hr-portal.example (mx.hr-portal.example [203.0.113.78])
+	by mx.example.com (Postfix) with ESMTP id GC001;
+	Tue, 22 Apr 2026 08:30:00 +0000
+Authentication-Results: mx.example.com;
+	spf=fail smtp.mailfrom=hr-portal.example;
+	dkim=none;
+	dmarc=fail action=quarantine header.from=hr-portal.example
+From: "HR - Susan" <hr@hr-portal.example>
+Reply-To: "Susan" <susan.hr.urgent@personalmail.example>
+To: <staff@example.com>
+Subject: Quick favour please - team appreciation
+Date: Tue, 22 Apr 2026 08:30:00 +0000
+Message-ID: <gift-card-2026042208@hr-portal.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+Are you at your desk? I need a quick favour and I'm in a meeting so
+I can't call. We're surprising the team with appreciation gifts.
+
+Could you go to a nearby store and pick up 5 x $200 Apple gift cards?
+Scratch off the back, take photos of the codes, and email them to me
+at this address. I'll reimburse you tomorrow.
+
+Please don't tell the team — it's a surprise.
+
+Thanks,
+Susan
+HR

@@ -1,0 +1,24 @@
+Return-Path: <jira@example.atlassian.net>
+Received: from mail-37.atlassian.com (mail-37.atlassian.com [104.192.142.37])
+	by mx.example.com (Postfix) with ESMTPS id JR001;
+	Thu, 24 Apr 2026 11:15:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=atlassian.com;
+	dkim=pass header.d=atlassian.com;
+	dmarc=pass action=none header.from=atlassian.com
+From: "Jira" <jira@example.atlassian.net>
+To: <user@example.com>
+Subject: [PROJ-1234] Comment from Carol
+Date: Thu, 24 Apr 2026 11:15:00 +0000
+Message-ID: <jira-PROJ-1234-cmt@example.atlassian.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Carol commented on PROJ-1234:
+
+> I tested the fix locally and it looks good. Approving.
+
+View the issue:
+  https://example.atlassian.net/browse/PROJ-1234
+
+You are receiving this because you are watching this issue.

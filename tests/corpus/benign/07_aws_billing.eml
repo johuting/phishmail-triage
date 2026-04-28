@@ -1,0 +1,31 @@
+Return-Path: <no-reply-aws@amazon.com>
+Received: from a8-114.smtp-out.amazonses.com (a8-114.smtp-out.amazonses.com [54.240.8.114])
+	by mx.example.com (Postfix) with ESMTPS id AW001;
+	Wed, 23 Apr 2026 03:00:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com;
+	dmarc=pass action=none header.from=amazon.com
+From: "AWS Billing" <no-reply-aws@amazon.com>
+To: <billing@example.com>
+Subject: Your AWS bill for April 2026
+Date: Wed, 23 Apr 2026 03:00:00 +0000
+Message-ID: <aws-bill-2026-04@amazon.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Your AWS account has been charged $128.42 for April 2026.
+
+Invoice details:
+  https://console.aws.amazon.com/billing/home
+
+Service breakdown:
+  EC2:           $74.12
+  S3:            $18.04
+  CloudFront:    $24.61
+  Other:         $11.65
+
+Best regards,
+The Amazon Web Services Team

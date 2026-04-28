@@ -1,0 +1,28 @@
+Return-Path: <support@xn--pple-43d.com>
+Received: from mx.xn--pple-43d.com (mx.xn--pple-43d.com [203.0.113.91])
+	by mx.example.com (Postfix) with ESMTP id AP001;
+	Tue, 22 Apr 2026 16:00:00 +0000
+Authentication-Results: mx.example.com;
+	spf=fail smtp.mailfrom=xn--pple-43d.com;
+	dkim=fail header.d=xn--pple-43d.com;
+	dmarc=fail action=quarantine header.from=xn--pple-43d.com
+From: "Apple ID Support" <support@xn--pple-43d.com>
+To: <victim@example.com>
+Subject: Your Apple ID has been locked - immediate action required
+Date: Tue, 22 Apr 2026 16:00:00 +0000
+Message-ID: <apple-lock-2026042216@xn--pple-43d.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Dear customer,
+
+Your Apple ID has been locked due to unusual sign-in activity. To
+unlock your account, please verify your identity within 24 hours:
+
+  https://xn--pple-43d.com/account/verify/login
+
+If you do not verify within 24 hours, your Apple ID will be
+permanently disabled and you will lose access to iCloud, App Store,
+and iTunes.
+
+Apple ID Support

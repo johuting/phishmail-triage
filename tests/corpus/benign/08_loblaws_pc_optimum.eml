@@ -1,0 +1,29 @@
+Return-Path: <noreply@pcoptimum.ca>
+Received: from mail.pcoptimum.ca (mail.pcoptimum.ca [198.51.100.180])
+	by mx.example.com (Postfix) with ESMTPS id PC001;
+	Wed, 23 Apr 2026 12:00:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=pcoptimum.ca;
+	dkim=pass header.d=pcoptimum.ca;
+	dmarc=pass action=none header.from=pcoptimum.ca
+From: "PC Optimum" <noreply@pcoptimum.ca>
+To: <user@example.com>
+Subject: Your weekly points statement
+Date: Wed, 23 Apr 2026 12:00:00 +0000
+Message-ID: <pc-stmt-2026042312@pcoptimum.ca>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+This week's PC Optimum points balance:
+
+  Earned this week: 4,200 pts
+  Redeemed this week: 0 pts
+  Total balance: 187,540 pts
+
+View your offers:
+  https://www.pcoptimum.ca/offers
+
+Thanks for being a member!
+PC Optimum

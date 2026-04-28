@@ -1,0 +1,28 @@
+Return-Path: <invoices@freight-co.example>
+Received: from mail.freight-co.example (mail.freight-co.example [198.51.100.114])
+	by mx.example.com (Postfix) with ESMTPS id FC001;
+	Tue, 22 Apr 2026 14:20:00 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=freight-co.example;
+	dkim=pass header.d=freight-co.example;
+	dmarc=pass action=none header.from=freight-co.example
+From: "Freight Co" <invoices@freight-co.example>
+To: <accounts@example.com>
+Subject: Invoice #FC-88421 - past due
+Date: Tue, 22 Apr 2026 14:20:00 +0000
+Message-ID: <invoice-FC-88421@freight-co.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Please find attached invoice #FC-88421 (USD 4,820.00) for shipping
+services rendered. Payment is now 8 days overdue.
+
+To remit payment, see attached invoice for our updated banking
+details and wire instructions.
+
+If you have any questions, reply to this email.
+
+Thanks,
+Freight Co Accounts Receivable
