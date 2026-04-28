@@ -16,6 +16,11 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './'),
+      // 'server-only' is a Next.js build-time guard that throws when
+      // imported from a Client Component. Under Vitest there is no such
+      // distinction, so we alias it to an empty module so server-side
+      // modules can still be unit-tested.
+      'server-only': path.resolve(__dirname, 'tests/shims/server-only.ts'),
     },
   },
 });
