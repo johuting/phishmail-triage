@@ -4,6 +4,7 @@ import type { ExtractedUrl } from '@/lib/analyzers/urls';
 import type { UrlhausVerdict } from '@/lib/reputation/urlhaus';
 import type { VirusTotalVerdict } from '@/lib/reputation/virustotal';
 import type { Address, AuthResult, ParsedEmail, ParsedEmailFlags } from '@/lib/types/email';
+import { redactPii, type RedactionResult } from '@/lib/utils/pii-redactor';
 
 /**
  * The structured input the LLM call receives. No raw email, no DNS, no
@@ -41,6 +42,8 @@ export interface FeatureVector {
    * wrap it a second time.
    */
   delimitedVisibleBody: string;
+  /** Per-category counts of PII tokens we redacted before delimiting. */
+  piiRedactionCounts: RedactionResult['counts'];
   flags: ParsedEmailFlags;
 }
 
@@ -105,7 +108,11 @@ export const VISIBLE_BODY_MAX_CHARS = 8_000;
 export function buildFeatureVector(inputs: FeatureVectorInputs): FeatureVector {
   const { parsed, auth, urls, attachments, caseId } = inputs;
 
-  const sanitisedBody = sanitiseBody(parsed.visibleBody).slice(0, VISIBLE_BODY_MAX_CHARS);
+  // PII redaction happens BEFORE delimiter sanitisation so an attacker
+  // can't embed `<email>` literals expecting them to be treated as
+  // pre-redacted markers — sanitiseBody runs over the redacted output.
+  const redaction = redactPii(parsed.visibleBody);
+  const sanitisedBody = sanitiseBody(redaction.redacted).slice(0, VISIBLE_BODY_MAX_CHARS);
   const delimitedVisibleBody = `${BODY_OPEN}\n${sanitisedBody}\n${BODY_CLOSE}`;
 
   const originatingHop = [...parsed.received].reverse().find((h) => h.fromIp) ?? null;
@@ -130,6 +137,7 @@ export function buildFeatureVector(inputs: FeatureVectorInputs): FeatureVector {
     urls,
     attachments,
     delimitedVisibleBody,
+    piiRedactionCounts: redaction.counts,
     flags: parsed.flags,
   };
 }
