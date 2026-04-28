@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 /**
@@ -91,10 +90,8 @@ interface MitreDataFile {
 }
 
 function resolveDataPath(): string {
-  try {
-    const here = fileURLToPath(new URL('.', import.meta.url));
-    return path.join(here, '..', '..', 'data', 'mitre-attack-techniques-v15.1.json');
-  } catch {
-    return path.join(__dirname, '..', '..', 'data', 'mitre-attack-techniques-v15.1.json');
-  }
+  // process.cwd() is stable across Next.js dev/build/prod and Vitest,
+  // and (unlike `new URL('.', import.meta.url)`) doesn't trip webpack's
+  // static module-resolution pass during the Next.js production build.
+  return path.join(process.cwd(), 'data', 'mitre-attack-techniques-v15.1.json');
 }

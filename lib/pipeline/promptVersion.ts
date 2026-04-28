@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 /**
@@ -37,17 +36,13 @@ export function getTriagePrompt(): PromptMetadata {
 }
 
 /**
- * Resolve the prompt path in a way that works from both the ESM runtime
- * (Next.js server components, vitest) and the TypeScript source tree.
+ * Resolve the prompt path. process.cwd() is stable across Next.js
+ * dev/build/prod and Vitest, and (unlike `new URL('.', import.meta.url)`)
+ * doesn't trip webpack's static module-resolution pass during the
+ * Next.js production build.
  */
 function resolvePromptPath(): string {
-  try {
-    const here = fileURLToPath(new URL('.', import.meta.url));
-    return path.join(here, 'prompts', 'triage.v1.md');
-  } catch {
-    // __dirname fallback for any CommonJS consumer.
-    return path.join(__dirname, 'prompts', 'triage.v1.md');
-  }
+  return path.join(process.cwd(), 'lib', 'pipeline', 'prompts', 'triage.v1.md');
 }
 
 /** Exposed for tests that need to force a fresh read. */

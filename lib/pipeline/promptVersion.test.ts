@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -15,8 +14,7 @@ describe('getTriagePrompt', () => {
     expect(p.hash).toMatch(/^[0-9a-f]{64}$/);
 
     // Independently compute the hash from the on-disk file and compare.
-    const here = fileURLToPath(new URL('.', import.meta.url));
-    const promptPath = path.join(here, 'prompts', 'triage.v1.md');
+    const promptPath = path.join(process.cwd(), 'lib', 'pipeline', 'prompts', 'triage.v1.md');
     const expectedHash = createHash('sha256')
       .update(readFileSync(promptPath, 'utf8'))
       .digest('hex');
