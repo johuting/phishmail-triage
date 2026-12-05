@@ -3,7 +3,7 @@
   "version": "0.1.0-alpha.0",
   "private": true,
   "description": "Phishing email triage tool — .eml in, defensible verdict + IOCs + MITRE mapping + Sentinel KQL out.",
-  "author": "Marvellous Ojo <ojomarvellous24@gmail.com>",
+  "author": "Marvellous Ojo",
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
