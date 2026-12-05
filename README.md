@@ -8,17 +8,6 @@ user-reported `.eml` into a defensible verdict in under 60 seconds.
 ![Coverage](https://img.shields.io/badge/scope-pipeline%20%2B%20UI%20%2B%20persistence-blue)
 ![License](https://img.shields.io/badge/license-MIT-black)
 
-## Live demo
-
-→ https://phishmail.tokscore.com  *(deploys with v0.1.0)*
-
-## Walkthrough
-
-60–90 second Loom: *(link added when v0.1.0 ships)*
-
-![Report page placeholder](docs/img/report.png) *(screenshot ships
-with v0.1.0)*
-
 ## What this is
 
 A tool that demonstrates how I think about SOC automation. A user
