@@ -4,7 +4,7 @@ Automated phishing email triage for small security teams — turns a
 user-reported `.eml` into a defensible verdict in under 60 seconds.
 
 [![CI](https://github.com/johuting/phishmail-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/johuting/phishmail-triage/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-265%20unit%20%2B%2011%20e2e-brightgreen)
+![Tests](https://img.shields.io/badge/tests-268%20unit%20%2B%2011%20e2e-brightgreen)
 ![Coverage](https://img.shields.io/badge/scope-pipeline%20%2B%20UI%20%2B%20persistence-blue)
 ![License](https://img.shields.io/badge/license-MIT-black)
 
@@ -92,15 +92,23 @@ MITRE ATT&CK Enterprise v15.1 · Vitest + fast-check · Playwright.
 
 ## Setup
 
+Tests, typecheck and the production build run with **zero configuration**
+— every external call is mocked:
+
+```bash
+npm ci && npm test && npm run build
+```
+
+To run the live app:
+
 1. `cp .env.example .env.local` and fill in the Supabase + Anthropic + VT keys.
-2. `npm install`
+2. `npm ci`
 3. Apply the three Supabase migrations under `supabase/migrations/`
    in order (`0001_init.sql`, `0002_cases_report_json.sql`,
    `0003_rate_limit_function.sql`).
 4. `npm run dev` — http://localhost:3000
 
-Full setup walkthrough including how to seed an organisation and run
-the first triage: [`SETUP.md`](./SETUP.md).
+Full walkthrough: [`SETUP.md`](./SETUP.md).
 
 ## Status
 
@@ -126,4 +134,4 @@ committed.
 
 ## License
 
-MIT. Built by Marvellous Ojo · [ToksCore Labs](https://tokscore.com).
+MIT. Built by Marvellous Ojo · ToksCore Labs.

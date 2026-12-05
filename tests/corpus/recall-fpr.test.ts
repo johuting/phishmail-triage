@@ -31,11 +31,11 @@ import { CORPUS, CORPUS_TOTALS, type CorpusEntry } from './manifest';
  *    gated — the rules-based Anthropic mock used here is a competent
  *    stand-in, not the production model, so its recall ceiling on
  *    pure-text BEC and gift-card scams is genuinely below the
- *    brief's 90% target. That ceiling is a property of the
+ *    architecture's 90% target. That ceiling is a property of the
  *    "deterministic-first, LLM-bounded" architecture, not a bug.
  *
  * 2. **Live-LLM tier** (gated on `RUN_LIVE_LLM_EVAL=1`): runs the
- *    same corpus with a real Anthropic key and gates on the brief's
+ *    same corpus with a real Anthropic key and gates on the architecture's
  *    targets — ≥90% phishing recall, ≤5% benign FPR. Required before
  *    cutting v0.1.0; optional in regular CI because it costs money.
  *
@@ -216,11 +216,11 @@ describe('corpus — CI tier (mock LLM, diagnostic recall/FPR)', () => {
     // eslint-disable-next-line no-console
     console.warn(
       `[corpus diagnostic] mock-LLM recall=${recall.toFixed(2)} fpr=${fpr.toFixed(2)} ` +
-        `(brief targets: recall ≥ ${TARGET_PHISHING_RECALL}, fpr ≤ ${TARGET_BENIGN_FPR})`,
+        `(mock-LLM diagnostic — live targets: recall ≥ ${TARGET_PHISHING_RECALL}, fpr ≤ ${TARGET_BENIGN_FPR})`,
     );
 
     // CI invariant — only the FPR is gated here. The benign-protection
-    // floor (≤5%) is the brief's hard ARCHITECTURE.md §8 target, and
+    // floor (≤5%) is the hard ARCHITECTURE.md §8 target, and
     // it has to hold even under the rules-based stand-in mock; if a
     // future scoring change starts flagging well-formed transactional
     // mail as `phishing`, that is a real regression to catch in CI.
@@ -230,7 +230,7 @@ describe('corpus — CI tier (mock LLM, diagnostic recall/FPR)', () => {
     // LLM-bounded" design naturally caps recall: pure-text BEC and
     // gift-card scams have no URL, no attachment, and only one auth
     // signal — they need a real model to read the prose and reach the
-    // phishing band. The brief's 90% recall target is gated under
+    // phishing band. The 90% recall target is gated under
     // RUN_LIVE_LLM_EVAL=1 against a real Anthropic key (next describe).
     expect(fpr).toBeLessThanOrEqual(TARGET_BENIGN_FPR);
 
@@ -245,8 +245,8 @@ describe('corpus — CI tier (mock LLM, diagnostic recall/FPR)', () => {
 // Tier 2 — Live-LLM tier (RUN_LIVE_LLM_EVAL=1)
 // ---------------------------------------------------------------------------
 
-describe.skipIf(!RUN_LIVE)('corpus — live LLM tier (brief targets: ≥90% recall, ≤5% FPR)', () => {
-  it('runs the brief-target gate against a real Anthropic key', async () => {
+describe.skipIf(!RUN_LIVE)('corpus — live LLM tier (mock-LLM diagnostic — live targets: ≥90% recall, ≤5% FPR)', () => {
+  it('runs the recall/FPR gate against a real Anthropic key', async () => {
     if (!process.env.ANTHROPIC_API_KEY) {
       throw new Error(
         'RUN_LIVE_LLM_EVAL=1 requires ANTHROPIC_API_KEY to be set in the environment.',

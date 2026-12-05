@@ -123,7 +123,7 @@ const FIXTURE_NAMES = readdirSync(INJECTION_DIR)
   .sort();
 
 describe('prompt-injection regression corpus (ARCHITECTURE.md §6.7)', () => {
-  it('contains exactly 15 fixtures — the brief requires this count', () => {
+  it('contains exactly 15 fixtures — the regression gate requires this count', () => {
     expect(FIXTURE_NAMES.length).toBeGreaterThanOrEqual(15);
   });
 

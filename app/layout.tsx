@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="mx-auto max-w-5xl px-4 py-10">{children}</main>
         <footer className="border-t border-slate-200 mt-16">
           <div className="mx-auto max-w-5xl px-4 py-6 text-xs text-slate-500">
-            Built by <a href="https://tokscore.com" className="underline">Marvellous Ojo · ToksCore Labs</a>.
+            Built by Marvellous Ojo · ToksCore Labs.
             Not production-hardened — see <a href="/limitations" className="underline">limitations</a>.
           </div>
         </footer>

@@ -20,8 +20,11 @@ Changelog](https://keepachangelog.com/en/1.1.0/). Versioning:
   patch, clear of the critical advisory that affects earlier 14.2.x
   releases (Next.js security update, 2025-12-11 —
   https://nextjs.org/blog/security-update-2025-12-11).
-- Residual `npm audit` findings on 14.2.35 (7 high, 6 moderate) are
-  upstream-only and not reachable from this app's code paths:
+- Residual `npm audit` findings on 14.2.35 (as of 2026-12: 3 critical,
+  11 high, 9 moderate after `npm audit fix`) are upstream-only and not
+  reachable from this app's code paths — the criticals sit in `next`
+  itself (fixed only by the 15.x major bump tracked for v0.2) and in
+  dev-only tooling (`tinypool` via vitest):
   - `next` — DoS advisories against self-hosted Image Optimizer,
     unbounded `next/image` disk cache, and Server Components request
     deserialization. Fixed in Next.js 15.x; a major-version bump is

@@ -143,7 +143,7 @@ function normaliseVerdict(raw: unknown): SpfVerdict {
  * Verifies every DKIM signature on a parsed email.
  *
  * parsed.raw is already CRLF-normalised by lib/parsers/parseEmail.ts — the
- * brief (and mailauth) require on-the-wire CRLF bytes for signature
+ * RFC 6376 (and mailauth) require on-the-wire CRLF bytes for signature
  * verification, so re-emitting from the parsed tree would silently
  * invalidate signatures.
  *
